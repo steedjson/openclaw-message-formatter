@@ -1,0 +1,8 @@
+⚠️ 错误告警
+
+错误类型：{{ error_type }}
+错误信息：{{ error_message }}
+发生时间：{{ timestamp }}
+上下文：{{ context }}
+
+请立即检查并处理！

@@ -1,0 +1,22 @@
+{
+  "name": "message-formatter",
+  "version": "1.0.0",
+  "description": "OpenClaw 通用消息格式化 Skill - 支持 6 平台 4 格式，响应<50ms",
+  "author": "小屁孩（御姐模式）",
+  "repository": "https://github.com/steedjson/openclaw-message-formatter",
+  "license": "MIT",
+  "tags": ["消息", "格式化", "模版", "多平台"],
+  "minOpenClawVersion": "2026.3.0",
+  "dependencies": ["jinja2"],
+  "commands": [
+    "format-message",
+    "list-templates",
+    "preview-template"
+  ],
+  "config": {
+    "defaultFormat": "auto",
+    "cacheEnabled": true,
+    "cacheTTL": 60,
+    "maxCacheSize": 1000
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "task_progress",
+  "data": {
+    "task_name": "{{ task_name }}",
+    "progress": {{ progress }},
+    "current_step": {{ current_step }},
+    "total_steps": {{ total_steps }},
+    "eta": "{{ eta }}",
+    "status": "{% if progress < 100 %}in_progress{% else %}completed{% endif %}"
+  },
+  "metadata": {
+    "template": "task_progress",
+    "version": "1.0.0"
+  }
+}

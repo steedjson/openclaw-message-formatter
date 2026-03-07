@@ -1,0 +1,161 @@
+{
+  "platforms": {
+    "telegram": {
+      "name": "Telegram",
+      "type": "messaging",
+      "capabilities": {
+        "supportsMarkdown": true,
+        "supportsHtml": false,
+        "supportsEmbeds": false,
+        "supportsEmoji": true,
+        "supportsImages": true,
+        "supportsFiles": true,
+        "supportsReactions": true,
+        "supportsThreads": true
+      },
+      "limits": {
+        "maxMessageLength": 4096,
+        "maxCaptionLength": 1024,
+        "maxFileSize": 20971520,
+        "maxPhotosPerAlbum": 10
+      },
+      "formatting": {
+        "parseMode": "markdown",
+        "boldChar": "*",
+        "italicChar": "_",
+        "codeChar": "`",
+        "preChar": "```"
+      }
+    },
+    
+    "wechat": {
+      "name": "WeChat",
+      "type": "messaging",
+      "capabilities": {
+        "supportsMarkdown": false,
+        "supportsHtml": false,
+        "supportsEmbeds": false,
+        "supportsEmoji": true,
+        "supportsImages": true,
+        "supportsFiles": true,
+        "supportsReactions": false,
+        "supportsThreads": false
+      },
+      "limits": {
+        "maxMessageLength": 2000,
+        "maxFileSize": 104857600,
+        "maxPhotosPerMessage": 9
+      },
+      "formatting": {
+        "parseMode": "text",
+        "linkCards": true
+      }
+    },
+    
+    "discord": {
+      "name": "Discord",
+      "type": "messaging",
+      "capabilities": {
+        "supportsMarkdown": true,
+        "supportsHtml": false,
+        "supportsEmbeds": true,
+        "supportsEmoji": true,
+        "supportsImages": true,
+        "supportsFiles": true,
+        "supportsReactions": true,
+        "supportsThreads": true
+      },
+      "limits": {
+        "maxMessageLength": 2000,
+        "maxEmbeds": 10,
+        "maxFileSize": 26214400,
+        "maxFieldsPerEmbed": 25
+      },
+      "formatting": {
+        "parseMode": "markdown",
+        "boldChar": "**",
+        "italicChar": "*",
+        "codeChar": "`",
+        "preChar": "```",
+        "embeds": true
+      }
+    },
+    
+    "slack": {
+      "name": "Slack",
+      "type": "messaging",
+      "capabilities": {
+        "supportsMarkdown": true,
+        "supportsHtml": false,
+        "supportsEmbeds": true,
+        "supportsEmoji": true,
+        "supportsImages": true,
+        "supportsFiles": true,
+        "supportsReactions": true,
+        "supportsThreads": true
+      },
+      "limits": {
+        "maxMessageLength": 4000,
+        "maxBlocks": 50,
+        "maxFileSize": 104857600,
+        "maxFieldsPerBlock": 10
+      },
+      "formatting": {
+        "parseMode": "mrkdwn",
+        "blocks": true,
+        "attachments": true
+      }
+    },
+    
+    "web": {
+      "name": "Web",
+      "type": "web",
+      "capabilities": {
+        "supportsMarkdown": true,
+        "supportsHtml": true,
+        "supportsEmbeds": true,
+        "supportsEmoji": true,
+        "supportsImages": true,
+        "supportsFiles": false,
+        "supportsReactions": false,
+        "supportsThreads": false
+      },
+      "limits": {
+        "maxMessageLength": 100000,
+        "maxHtmlSize": 524288
+      },
+      "formatting": {
+        "parseMode": "html",
+        "themes": ["light", "dark"],
+        "responsive": true
+      }
+    },
+    
+    "api": {
+      "name": "API",
+      "type": "api",
+      "capabilities": {
+        "supportsMarkdown": true,
+        "supportsHtml": true,
+        "supportsEmbeds": true,
+        "supportsEmoji": true,
+        "supportsImages": false,
+        "supportsFiles": false,
+        "supportsReactions": false,
+        "supportsThreads": false
+      },
+      "limits": {
+        "maxMessageLength": 1000000,
+        "maxJsonSize": 10485760
+      },
+      "formatting": {
+        "parseMode": "json",
+        "version": "v1",
+        "standardized": true
+      }
+    }
+  },
+  
+  "defaultPlatform": "telegram",
+  "autoDetect": true
+}

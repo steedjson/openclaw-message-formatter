@@ -1,0 +1,13 @@
+{
+  "type": "status_summary",
+  "data": {
+    "title": "{{ title }}",
+    "items": {{ items | tojson }},
+    "summary": "{{ summary }}"
+  },
+  "metadata": {
+    "template": "status_summary",
+    "version": "1.0.0",
+    "timestamp": "{{ timestamp }}"
+  }
+}

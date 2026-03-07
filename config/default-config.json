@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "name": "message-formatter",
+  
+  "format": {
+    "defaultOutputFormat": "auto",
+    "autoDetectPlatform": true,
+    "includeMetadata": false
+  },
+  
+  "cache": {
+    "enabled": true,
+    "ttl": 60,
+    "maxSize": 1000,
+    "cleanupInterval": 300
+  },
+  
+  "performance": {
+    "targetResponseTime": 50,
+    "maxMemoryUsage": 10485760,
+    "targetQPS": 100
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "logs/formatter.log"
+  },
+  
+  "plugins": {
+    "emoji": {
+      "enabled": true,
+      "priority": 10
+    },
+    "progress": {
+      "enabled": true,
+      "priority": 5,
+      "style": "default",
+      "width": 20,
+      "showPercentage": true
+    },
+    "table": {
+      "enabled": true,
+      "priority": 5,
+      "style": "box",
+      "alignment": "left",
+      "padding": 1
+    },
+    "code": {
+      "enabled": true,
+      "priority": 8,
+      "defaultLanguage": "text",
+      "lineNumbers": false,
+      "theme": "default"
+    }
+  },
+  
+  "templates": {
+    "autoReload": true,
+    "cacheSize": 100,
+    "defaultExtension": "txt"
+  },
+  
+  "platforms": {
+    "telegram": {
+      "parseMode": "markdown",
+      "maxMessageLength": 4096
+    },
+    "wechat": {
+      "linkDisplay": "full",
+      "maxMessageLength": 2000
+    },
+    "discord": {
+      "useEmbeds": true,
+      "color": 39423,
+      "maxMessageLength": 2000
+    },
+    "slack": {
+      "useBlocks": true,
+      "color": "#36a64f",
+      "maxMessageLength": 4000
+    },
+    "web": {
+      "theme": "light",
+      "responsive": true,
+      "template": "default"
+    },
+    "api": {
+      "version": "v1",
+      "includeMetadata": true,
+      "indent": 2
+    }
+  }
+}

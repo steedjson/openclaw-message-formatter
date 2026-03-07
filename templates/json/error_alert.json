@@ -1,0 +1,15 @@
+{
+  "type": "error_alert",
+  "severity": "high",
+  "data": {
+    "error_type": "{{ error_type }}",
+    "error_message": "{{ error_message }}",
+    "timestamp": "{{ timestamp }}",
+    "context": "{{ context }}"
+  },
+  "metadata": {
+    "template": "error_alert",
+    "version": "1.0.0",
+    "requires_action": true
+  }
+}

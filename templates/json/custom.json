@@ -1,0 +1,10 @@
+{
+  "type": "custom",
+  "data": {
+    "content": {{ content | tojson }}
+  },
+  "metadata": {
+    "template": "custom",
+    "version": "1.0.0"
+  }
+}

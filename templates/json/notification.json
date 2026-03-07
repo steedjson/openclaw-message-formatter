@@ -1,0 +1,13 @@
+{
+  "type": "notification",
+  "data": {
+    "title": "{{ title }}",
+    "message": "{{ message }}",
+    "priority": "{{ priority }}",
+    "timestamp": "{{ timestamp }}"
+  },
+  "metadata": {
+    "template": "notification",
+    "version": "1.0.0"
+  }
+}

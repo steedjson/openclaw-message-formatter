@@ -1,0 +1,5 @@
+{% if priority == 'urgent' %}🔴{% elif priority == 'high' %}🟠{% elif priority == 'normal' %}🔵{% else %}⚪{% endif %} {{ title }}
+
+{{ message }}
+
+时间：{{ timestamp }}

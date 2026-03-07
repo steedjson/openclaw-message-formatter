@@ -1,0 +1,102 @@
+{
+  "templates": {
+    "task_complete": {
+      "category": "task",
+      "description": "任务完成通知",
+      "variables": ["task_name", "completion_time", "duration", "result"],
+      "formats": ["text", "markdown", "html", "json"]
+    },
+    "task_progress": {
+      "category": "task",
+      "description": "任务进度更新",
+      "variables": ["task_name", "progress", "current_step", "total_steps", "eta"],
+      "formats": ["text", "markdown", "html", "json"]
+    },
+    "error_alert": {
+      "category": "alert",
+      "description": "错误告警通知",
+      "variables": ["error_type", "error_message", "timestamp", "context"],
+      "formats": ["text", "markdown", "html", "json"]
+    },
+    "status_summary": {
+      "category": "status",
+      "description": "状态汇总报告",
+      "variables": ["title", "items", "summary", "timestamp"],
+      "formats": ["text", "markdown", "html", "json"]
+    },
+    "notification": {
+      "category": "notification",
+      "description": "通用通知",
+      "variables": ["title", "message", "priority", "timestamp"],
+      "formats": ["text", "markdown", "html", "json"]
+    },
+    "custom": {
+      "category": "custom",
+      "description": "自定义模版",
+      "variables": ["content"],
+      "formats": ["text", "markdown", "html", "json"]
+    }
+  },
+  
+  "categories": [
+    {
+      "id": "task",
+      "name": "任务",
+      "icon": "📋"
+    },
+    {
+      "id": "alert",
+      "name": "告警",
+      "icon": "⚠️"
+    },
+    {
+      "id": "status",
+      "name": "状态",
+      "icon": "📊"
+    },
+    {
+      "id": "notification",
+      "name": "通知",
+      "icon": "🔔"
+    },
+    {
+      "id": "custom",
+      "name": "自定义",
+      "icon": "⚙️"
+    }
+  ],
+  
+  "formats": [
+    {
+      "id": "text",
+      "name": "纯文本",
+      "extension": "txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "id": "markdown",
+      "name": "Markdown",
+      "extension": "md",
+      "mimeType": "text/markdown"
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "extension": "html",
+      "mimeType": "text/html"
+    },
+    {
+      "id": "json",
+      "name": "JSON",
+      "extension": "json",
+      "mimeType": "application/json"
+    }
+  ],
+  
+  "settings": {
+    "autoReload": true,
+    "cacheEnabled": true,
+    "cacheTTL": 300,
+    "defaultFormat": "markdown"
+  }
+}

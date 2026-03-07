@@ -1,0 +1,14 @@
+{
+  "type": "task_complete",
+  "data": {
+    "task_name": "{{ task_name }}",
+    "completion_time": "{{ completion_time }}",
+    "duration": "{{ duration }}",
+    "result": "{{ result }}",
+    "status": "completed"
+  },
+  "metadata": {
+    "template": "task_complete",
+    "version": "1.0.0"
+  }
+}

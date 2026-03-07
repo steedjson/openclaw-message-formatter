@@ -1,0 +1,15 @@
+<div class="message task-progress">
+  <h2>📊 任务进度更新</h2>
+  <p><strong>任务名称</strong>: {{ task_name }}</p>
+  <div class="progress-bar">
+    <div class="progress" style="width: {{ progress }}%"></div>
+  </div>
+  <p>进度：{{ progress }}%</p>
+  <p>步骤：{{ current_step }} / {{ total_steps }}</p>
+  <p>预计完成：{{ eta }}</p>
+  {% if progress < 100 %}
+  <p class="info">💪 任务进行中...</p>
+  {% else %}
+  <p class="success">🎯 任务即将完成！</p>
+  {% endif %}
+</div>

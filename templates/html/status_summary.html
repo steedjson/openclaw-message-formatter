@@ -1,0 +1,12 @@
+<div class="message status-summary">
+  <h2>📊 {{ title }}</h2>
+  <h3>详情</h3>
+  <ul>
+    {% for item in items %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+  <h3>汇总</h3>
+  <p>{{ summary }}</p>
+  <p class="timestamp"><em>更新时间：{{ timestamp }}</em></p>
+</div>

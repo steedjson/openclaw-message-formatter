@@ -1,0 +1,10 @@
+<div class="message notification {% if priority == 'urgent' %}urgent{% elif priority == 'high' %}high{% elif priority == 'normal' %}normal{% else %}low{% endif %}">
+  <h2>
+    {% if priority == 'urgent' %}🔴 紧急通知
+    {% elif priority == 'high' %}🟠 重要通知
+    {% elif priority == 'normal' %}🔵 通知
+    {% else %}⚪ 通知{% endif %}
+  </h2>
+  <p class="content">{{ message }}</p>
+  <p class="timestamp"><em>时间：{{ timestamp }}</em></p>
+</div>
