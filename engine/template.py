@@ -100,11 +100,16 @@ class TemplateManager:
     def _extract_variables(self, template: Template) -> List[str]:
         """提取模版变量"""
         variables = []
-        ast = template.environment.parse(template.source)
-        
-        for node in ast.find_all(jinja2.nodes.Name):
-            if isinstance(node.ctx, jinja2.nodes.Load):
-                variables.append(node.name)
+        try:
+            # 尝试从模板源解析
+            source = template.source if hasattr(template, 'source') else template.render.__self__.environment.get_loader().get_source(template.environment, template.name)[0]
+            ast = template.environment.parse(source)
+            
+            for node in ast.find_all(jinja2.nodes.Name):
+                if isinstance(node.ctx, jinja2.nodes.Load):
+                    variables.append(node.name)
+        except:
+            pass  # 无法提取变量时使用空列表
         
         return list(set(variables))
     
