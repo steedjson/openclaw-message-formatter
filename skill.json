@@ -8,10 +8,35 @@
   "tags": ["消息", "格式化", "模版", "多平台"],
   "minOpenClawVersion": "2026.3.0",
   "dependencies": ["jinja2"],
+  "entryPoint": "__init__.py",
   "commands": [
-    "format-message",
-    "list-templates",
-    "preview-template"
+    {
+      "name": "format-message",
+      "description": "格式化消息",
+      "handler": "format_message_command",
+      "args": [
+        {"name": "message", "type": "string", "required": true, "description": "要格式化的消息"},
+        {"name": "platform", "type": "string", "default": "telegram", "description": "目标平台"},
+        {"name": "output_format", "type": "string", "default": null, "description": "输出格式"}
+      ]
+    },
+    {
+      "name": "list-templates",
+      "description": "列出所有可用模版",
+      "handler": "list_templates_command",
+      "args": [
+        {"name": "category", "type": "string", "default": null, "description": "分类过滤"}
+      ]
+    },
+    {
+      "name": "preview-template",
+      "description": "预览模版",
+      "handler": "preview_template_command",
+      "args": [
+        {"name": "template_name", "type": "string", "required": true, "description": "模版名称"}
+      ],
+      "kwargs": true
+    }
   ],
   "config": {
     "defaultFormat": "auto",

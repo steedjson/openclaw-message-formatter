@@ -13,10 +13,25 @@ from typing import Dict, Any, Optional
 # 添加当前目录到路径
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# OpenClaw 配置和日志系统集成
+try:
+    from openclaw.config import get_skill_config_path
+    from openclaw.logging import get_logger
+    OPENCLAW_INTEGRATED = True
+except ImportError:
+    OPENCLAW_INTEGRATED = False
+
 from core.formatter import MessageFormatter, FormatResult
 from engine.template import TemplateManager
 from engine.cache import CacheManager
 from plugins import EmojiPlugin, ProgressPlugin, TablePlugin, CodePlugin
+
+# 日志系统
+if OPENCLAW_INTEGRATED:
+    logger = get_logger('message-formatter')
+else:
+    import logging
+    logger = logging.getLogger(__name__)
 
 
 class MessageFormatterSkill:
@@ -70,18 +85,29 @@ class MessageFormatterSkill:
             self.formatter.register_plugin(code_plugin)
     
     def _load_config(self):
-        """加载配置"""
-        config_dir = os.path.join(os.path.dirname(__file__), 'config')
+        """加载配置（支持 OpenClaw 配置路径）"""
+        # 使用 OpenClaw 配置路径（如果可用）
+        if OPENCLAW_INTEGRATED:
+            try:
+                config_path = get_skill_config_path('message-formatter', 'default-config.json')
+                logger.info(f"Using OpenClaw config path: {config_path}")
+            except Exception as e:
+                logger.warning(f"Failed to get OpenClaw config path: {e}, using fallback")
+                config_path = os.path.join(os.path.dirname(__file__), 'config', 'default-config.json')
+        else:
+            config_path = os.path.join(os.path.dirname(__file__), 'config', 'default-config.json')
         
         # 加载默认配置
-        default_config_path = os.path.join(config_dir, 'default-config.json')
-        if os.path.exists(default_config_path):
+        if os.path.exists(config_path):
             import json
-            with open(default_config_path, 'r', encoding='utf-8') as f:
+            with open(config_path, 'r', encoding='utf-8') as f:
                 default_config = json.load(f)
             
             # 合并配置
             self.config = self._merge_config(self.config, default_config)
+            logger.info(f"Config loaded from: {config_path}")
+        else:
+            logger.warning(f"Config file not found: {config_path}")
     
     def _merge_config(self, config1: Dict, config2: Dict) -> Dict:
         """合并配置"""
@@ -184,56 +210,119 @@ class MessageFormatterSkill:
     def get_supported_formats(self) -> list:
         """获取支持的格式列表"""
         return self.formatter.get_supported_formats()
+    
+    # ========== OpenClaw 命令方法 ==========
+    
+    def format_message_command(self, message: str, platform: str = "telegram",
+                               output_format: str = None) -> str:
+        """
+        OpenClaw format-message 命令
+        
+        Args:
+            message: 要格式化的消息
+            platform: 目标平台 (telegram/wechat/discord/slack/web/api)
+            output_format: 输出格式 (text/markdown/html/json)
+        
+        Returns:
+            str: 格式化后的消息内容
+        
+        Usage:
+            openclaw message-formatter format-message "Hello" --platform telegram
+        """
+        logger.info(f"Formatting message for {platform}: {message[:50]}...")
+        
+        result = self.formatter.format(
+            message=message,
+            platform=platform,
+            output_format=output_format
+        )
+        
+        if result.success:
+            logger.debug(f"Format successful, content length: {len(result.content)}")
+            return result.content
+        else:
+            logger.error(f"Format failed: {result.error}")
+            return f"❌ 格式化失败：{result.error}"
+    
+    def list_templates_command(self, category: str = None) -> str:
+        """
+        OpenClaw list-templates 命令
+        
+        Args:
+            category: 分类过滤
+        
+        Returns:
+            str: 模版列表
+        
+        Usage:
+            openclaw message-formatter list-templates [--category <分类>]
+        """
+        logger.info(f"Listing templates, category: {category}")
+        
+        templates = self.template_manager.list_templates(category=category)
+        
+        if not templates:
+            return "暂无模版"
+        
+        result = ["📋 可用模版：", ""]
+        for template in templates:
+            result.append(f"- {template.name} ({template.format}/{template.category})")
+        
+        logger.info(f"Found {len(templates)} templates")
+        return "\n".join(result)
+    
+    def preview_template_command(self, template_name: str, **context) -> str:
+        """
+        OpenClaw preview-template 命令
+        
+        Args:
+            template_name: 模版名称
+            **context: 模版变量
+        
+        Returns:
+            str: 渲染后的模版内容
+        
+        Usage:
+            openclaw message-formatter preview-template task_complete task_name="测试"
+        """
+        logger.info(f"Previewing template: {template_name}, context: {context}")
+        
+        try:
+            content = self.template_manager.render(template_name, context)
+            logger.debug(f"Template rendered, length: {len(content)}")
+            return content
+        except Exception as e:
+            logger.error(f"Template preview failed: {e}")
+            return f"❌ 预览失败：{e}"
 
 
-# OpenClaw 命令入口
+# OpenClaw 命令入口（兼容旧版本，委托给类方法）
 def format_message_command(message: str, platform: str = "telegram",
                           output_format: str = None) -> str:
     """
-    format-message 命令
+    format-message 命令（兼容接口）
     
     用法：format-message <消息> [--platform <平台>] [--format <格式>]
     """
-    skill = MessageFormatterSkill()
-    result = skill.format_message(message, platform, output_format)
-    
-    if result.success:
-        return result.content
-    else:
-        return f"❌ 格式化失败：{result.error}"
+    return skill.format_message_command(message, platform, output_format)
 
 
 def list_templates_command(category: str = None) -> str:
     """
-    list-templates 命令
+    list-templates 命令（兼容接口）
     
     用法：list-templates [--category <分类>]
     """
-    skill = MessageFormatterSkill()
-    templates = skill.list_templates(category=category)
-    
-    if not templates:
-        return "暂无模版"
-    
-    result = ["📋 可用模版：", ""]
-    for template in templates:
-        result.append(f"- {template.name} ({template.format}/{template.category})")
-    
-    return "\n".join(result)
+    return skill.list_templates_command(category)
 
 
 def preview_template_command(template_name: str, **context) -> str:
     """
-    preview-template 命令
+    preview-template 命令（兼容接口）
     
     用法：preview-template <模版名称> [变量=值 ...]
     """
-    skill = MessageFormatterSkill()
-    
-    try:
-        return skill.render_template(template_name, context)
-    except Exception as e:
-        return f"❌ 预览失败：{e}"
+    return skill.preview_template_command(template_name, **context)
 
 
 # 导出 Skill 实例

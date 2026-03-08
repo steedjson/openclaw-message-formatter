@@ -24,16 +24,42 @@
 
 ### 安装
 
+#### 方式 1: OpenClaw 直接安装（推荐）
+
+```bash
+openclaw skill install github:steedjson/openclaw-message-formatter
+```
+
+#### 方式 2: 手动安装
+
 ```bash
 # 克隆项目
 git clone https://github.com/steedjson/openclaw-message-formatter.git
 cd openclaw-message-formatter
 
-# 安装依赖
+# 运行安装脚本
+python install.py
+
+# 或手动安装依赖
 pip install -r requirements.txt
 ```
 
 ### 基本使用
+
+#### OpenClaw 命令方式
+
+```bash
+# 格式化消息
+openclaw message-formatter format-message "Hello World" --platform telegram
+
+# 列出模版
+openclaw message-formatter list-templates
+
+# 预览模版
+openclaw message-formatter preview-template task_complete task_name="测试任务" status="已完成"
+```
+
+#### Python API 方式
 
 ```python
 from skill import MessageFormatterSkill
@@ -51,7 +77,7 @@ result = skill.format_message(
 print(result.content)
 ```
 
-### 命令行使用
+#### 命令行直接调用
 
 ```bash
 # 格式化消息
